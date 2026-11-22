@@ -120,3 +120,31 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 3. 复核头条图片（现在的巴林图偏"空旷天空"，晚间可能换成更清楚的工业港口/防空画面）。
 4. 重新渲染，检查 300px 缩略图下日期与主要标题仍然清晰，`entry.png` ≤ 1 MiB。
 5. 跑 `node main.ts` 与 kit 的 `check`，提交（提交前不要在本轮提交参赛）。
+
+## 6. 提交时的检查与打包（本轮未执行）
+
+`node /Users/a1/makefun-news22/kit/cli/makefun.mjs check --kit /Users/a1/makefun-news22/kit --repo .` 目前的结果是 **5 passed, 1 failed, 15 skipped, 3 checked at submission**：
+
+- 通过：`competition_open`、`snapshot`（4 个文件 / 280,535 字节）、`license_osi`（MIT）、`entrypoint`（main.ts → node22）、`repo_created_after_open`（历史从 drand anchor 根提交 `5ed31df3` 起）。
+- 唯一 FAIL：`transcripts_present`——本赛题强制要求上传本会话的 transcript，`check` 未带 `--transcripts` 所以判失败；其余 transcript 相关检查因无会话而 skip。
+- 提交时才会检查的三项：`repo_owner`（anchor 里写死的钱包 `3JF2Bik…DdSE` 必须是提交账户的 entry wallet 之一，必要时 `wallet add --keypair`）、`source_bundle`（`submit --source` 打包整个历史）、`duplicate_snapshot`（文件不能与其他账户已提交的快照相同）。
+
+打包 transcript（dry-run 已验证能找到本会话 `sessions/claude/646a78a7-….jsonl`，system prompt 在会话内，MCP 为 none；缺的是 provider）：
+
+```bash
+cd /Users/a1/makefun-news22/kit
+node cli/makefun.mjs bundle --repo /Users/a1/makefun-news22-a \
+  --harness claude-code --harness-version <cc版本> \
+  --provider minimax --model "MiniMax-M3.1-Flash" --effort default \
+  --out transcripts.tar.gz
+node cli/makefun.mjs check --kit . --repo /Users/a1/makefun-news22-a --transcripts transcripts.tar.gz
+```
+
+提交（源码包方式，本轮禁止执行）：
+
+```bash
+node cli/makefun.mjs submit --competition news-image-20261122 \
+  --source /Users/a1/makefun-news22-a --commit <sha> \
+  --title "One-day world news front page" --bundle transcripts.tar.gz --keypair wallet.json
+```
+
