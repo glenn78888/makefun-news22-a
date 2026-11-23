@@ -36,8 +36,8 @@ const SHOTS = [
     ratio: '16:9',
     maxWidth: 900,
     prompt:
-      'A Mediterranean naval base at dawn after an attack: a grey patrol vessel listing and half submerged against ' +
-      'a concrete quay, black smoke drifting off the dock, scattered sparks on the water, cranes and low ' +
+      'A Mediterranean naval base at dawn after an attack: a grey patrol vessel lying against a concrete quay ' +
+      'with a scorched hull, black smoke drifting off the dock, scattered sparks on the water, cranes and low ' +
       'warehouses behind, orange dawn light through haze, seen from far away so no people are visible, no text, ' +
       'no flag, no national marking, no insignia, ' +
       PHOTO_STYLE,
