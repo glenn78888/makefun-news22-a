@@ -32,14 +32,24 @@ const PHOTO_STYLE =
 // narrow strip, so they are kept smaller.
 const SHOTS = [
   {
-    name: 'bahrain',
+    name: 'libya',
     ratio: '16:9',
     maxWidth: 900,
     prompt:
-      'Documentary photograph at dusk of a small Gulf coastal industrial zone: low refinery towers, pipe racks ' +
-      'and cylindrical storage tanks silhouetted against a deep orange and violet sky above calm dark water. ' +
-      'High in the sky, thin bright streaks and flares of intercepted missiles arc across the frame with faint ' +
-      'smoke trails, sand haze softening the horizon. ' +
+      'A Mediterranean naval base at dawn after an attack: a grey patrol vessel listing and half submerged against ' +
+      'a concrete quay, black smoke drifting off the dock, scattered sparks on the water, cranes and low ' +
+      'warehouses behind, orange dawn light through haze, seen from far away so no people are visible, no text, ' +
+      'no flag, no national marking, no insignia, ' +
+      PHOTO_STYLE,
+  },
+  {
+    name: 'bahrain',
+    ratio: '21:9',
+    maxWidth: 720,
+    prompt:
+      'Blue hour over a Gulf coastal refinery and port: lit distillation towers, a flare stack, storage tanks and ' +
+      'cranes along calm dark water, one bright flare arcing across the sky and leaving a thin smoke trail, sand ' +
+      'haze on the horizon, no people, no text, no flag, no logo, ' +
       PHOTO_STYLE,
   },
   {
@@ -50,6 +60,26 @@ const SHOTS = [
       'Photograph of an empty modern conference hall in the late afternoon: rows of plain grey chairs facing a ' +
       'bare stage, tall windows along one side opening onto a Mediterranean coast of pine trees and calm sea, ' +
       'low warm sunlight falling in long stripes across the carpet, dust visible in the air, ' +
+      PHOTO_STYLE,
+  },
+  {
+    name: 'korea',
+    ratio: '21:9',
+    maxWidth: 720,
+    prompt:
+      'An empty examination hall in a Korean high school: rows of wooden desks with small privacy partitions, ' +
+      'overhead fluorescent strips, a large blank dark green board, cold winter daylight through tall windows, ' +
+      'no people, nothing written on the board, no text, no logo, ' +
+      PHOTO_STYLE,
+  },
+  {
+    name: 'taipei',
+    ratio: '21:9',
+    maxWidth: 720,
+    prompt:
+      'Night exterior of a grand cinema on a Taipei boulevard: red carpet steps leading to an open doorway hung ' +
+      'with gold drapes, warm spotlights on the stone facade, palm trees and a quiet empty street, no people, no ' +
+      'posters, no text, no logo, ' +
       PHOTO_STYLE,
   },
   {
@@ -64,13 +94,33 @@ const SHOTS = [
       PHOTO_STYLE,
   },
   {
-    name: 'shenzhen',
+    name: 'nigeria',
     ratio: '21:9',
     maxWidth: 720,
     prompt:
-      'Evening photograph of a dense modern Asian bay skyline: clusters of illuminated glass towers along a wide ' +
-      'bay, a long bridge with faint car light trails, small boats on dark water, hazy blue and violet dusk sky, ' +
-      'long-exposure reflections, ' +
+      'A wide brown river in the Niger delta at dawn: a long wooden passenger boat with a small outboard motor and a ' +
+      'second canoe moored near the bank, mangrove trees and reeds, low mist lying on the water, seen from a ' +
+      'distance so no face is visible, no text, no logo, ' +
+      PHOTO_STYLE,
+  },
+  {
+    name: 'mexico',
+    ratio: '21:9',
+    maxWidth: 720,
+    prompt:
+      'Dusk in a small north-west Mexican desert town: low stucco houses along a dusty road, arid hills behind, one ' +
+      'sodium streetlight and distant out-of-focus blue and red flashing lights far down the street, dry scrub and ' +
+      'a power line, no people, no text, no logo, ' +
+      PHOTO_STYLE,
+  },
+  {
+    name: 'tennis',
+    ratio: '21:9',
+    maxWidth: 720,
+    prompt:
+      'An empty indoor tennis arena at night: a blue hard court with a white net at the centre, empty tiered stands ' +
+      'fading into darkness, bright even lighting on the court surface, no people, no sponsor boards, no text, ' +
+      'no logo, ' +
       PHOTO_STYLE,
   },
 ];
