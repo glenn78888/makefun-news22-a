@@ -4,10 +4,13 @@
 
 `entry.png` 是一张 1024×1024 的报纸头版风格长图，用一句话的日期标题和 10 条当天新闻概括 2026 年 11 月 22 日（星期日）的世界新闻：`main.ts`（Node 22，仅标准库、离线、两次运行字节相同）把仓库里的 `entry.png` 原样复制到输出目录（`MAKEFUN_OUTPUT_DIR` 或 `/output`）。
 
+`entry.png` 是**真正的 PNG**（文件头 `89 50 4e 47`），由无界面 Chrome 的 1024×1024 截图直接得到，约 873 KB，低于 1 MiB 上限；若截图超过上限，`tools/pngq.mjs` 会用确定性的调色板量化（对图片自身直方图做 median cut、Floyd–Steinberg 误差扩散、固定 zlib 级别与行过滤器，无随机抖动）把它压成索引色 PNG。
+
 ```
 tools/gen-images.mjs   用 MiniMax image-01 生成配图（密钥只从环境变量读，绝不打印）
 news.html              版式与全部文案（图片里所有文字都由代码绘制）
-tools/render.mjs       Chrome 无界面渲染 → entry.png（1024×1024，≤1 MiB）
+tools/render.mjs       Chrome 无界面渲染 → entry.png（真 PNG，1024×1024，≤1 MiB）
+tools/pngq.mjs         确定性 PNG 解码 / 调色板量化 / 索引色 PNG 编码（仅 Node 标准库）
 main.ts                把 entry.png 原样复制到输出目录
 assets/*.jpg           9 张配图
 ```
@@ -58,10 +61,10 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - 一艘严重超载的渡船载着数百名前往参加葬礼的人，在巴耶尔萨州的水域倾覆；死亡数字从 11 月 20 日初报的至少 4 人升至 11 月 22 日的至少 24 人，救援队仍在搜寻幸存者。
 - 来源：AP <https://apnews.com/article/nigeria-boat-capsizes-ba1929311805c37ede05f8496f2826c0>；Al Jazeera（2026-11-22 更新）<https://www.aljazeera.com/news/2026/11/22/overturned-boat-carrying-mourners-to-funeral-kills-at-least-four-in-nigeria>；Sky News <https://news.sky.com/story/at-least-24-dead-after-boat-taking-passengers-to-funeral-capsizes-in-nigeria-13615057>；Washington Post <https://www.washingtonpost.com/world/2026/11/21/nigeria-boat-capsizes/976dc0d4-e5eb-11f1-a99e-b3e3805c6b8b_story.html>
 
-### 7｜墨西哥：抓获贩毒集团头目"El Chapo Isidro"
-- 锡那罗亚州古萨韦，墨西哥部队在一场夜间交火后抓获制毒集团头目 Fausto Isidro Meza Flores（"El Chapo Isidro"，FBI 十大通缉之一）；交火中 7 名贩毒武装人员和 4 名士兵死亡，随后爆发的暴力又造成 11 人死亡。抓捕行动得到美方情报支持。
-- 来源：The New York Times（2026-11-21）<https://www.nytimes.com/2026/11/21/world/americas/mexico-el-chapo-isidro-captured-drugs.html>；Washington Post（2026-11-21）<https://www.washingtonpost.com/world/2026/11/21/mexico-seizes-cartel-boss-el-chapo-isidro-among-fbis-most-wanted/>；The Independent <https://www.the-independent.com/news/world/americas/el-chapo-isidro-captured-fbi-sinaloa-trump-b3089155.html>；Times of Israel 直播（2026-11-22 03:07，夜间交火细节）<https://www.timesofisrael.com/liveblog-november-22-2026/>
-- 说明：抓捕发生在 11 月 21 日夜间至 22 日（按当地与以色列/UTC 时区属 11 月 22 日），11 月 22 日的直播报道与随后伤亡数字均为当天发布。
+### 7｜体育｜葡萄牙波尔图芒：Márquez 追平 Agostini，第八次夺得 MotoGP 世界冠军
+- 11 月 22 日的葡萄牙大奖赛（波尔图芒赛道）上，杜卡的 Marc Márquez 以第八名完赛、锁定个人第八个最高级别（MotoGP）世界冠军，追平 Giacomo Agostini 的纪录；他是在赛季中一度落后 102 分的情况下翻盘的，这也是他连续第二个最高级别总冠军。目前只有 Rossi 的九冠仍在他之上。
+- 来源：AP（经 WRAL / CBS17 / WSLS 转载，2026-11-22）<https://www.wsls.com/sports/2026/11/22/marc-marquez-clinches-a-record-tying-eighth-motogp-title-at-the-portuguese-gp/>；MotoGPNews（2026-11-22）<https://www.motogpnews.com/2026/11/22/marc-marquez-reacts-to-equalling-legend-giacomo-agostini-with-record-eighth-motogp-title-in-2026/>；Anadolu <https://www.aa.com.tr/en/sports/marc-marquez-equals-agostinis-record-with-eighth-motogp-world-title/4133808>；Crash.net <https://www.crash.net/motogp/news/1110804/1/marc-marquez-wins-2026-motogp-world-title-portuguese-gp>
+- 说明：此条替换了原先的"El Chapo Isidro"墨西哥条目——后者的主要来源日期为 11 月 21 日，不符合"当天发生或首次报道"的要求；对应配图 `assets/mexico.jpg` 已删除。
 
 ### 8｜美国：北卡罗来纳州选区胜出，民主党拿下 1992 年以来最大众议院多数
 - 民主党人 Chuck Hubbard 在北卡罗来纳州第 5 选区击败 11 连任的共和党人 Virginia Foxx，为民主党赢得第 258 席，创下 1992 年以来任何政党在众议院的最大多数席位。
@@ -84,7 +87,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `assets/taipei.jpg` | 金马奖 | 夜晚影院门前的红毯与金色帷幕 | 新生成 |
 | `assets/protest.jpg` | 法国抗议 | 俯拍欧洲城市广场的人潮，只有无字布横幅 | 沿用 |
 | `assets/nigeria.jpg` | 尼日利亚渡船 | 尼日尔河三角洲晨雾中的木质客船 | 新生成 |
-| `assets/mexico.jpg` | 墨西哥 | 西北墨西哥沙漠小镇的黄昏土路与远处灯光 | 新生成 |
+| `assets/moto.jpg` | MotoGP | 黄昏时分的空赛道：红白路肩、空看台与维修区 | 新生成（替换墨西哥图） |
 | `assets/tennis.jpg` | ATP 总决赛 | 夜间的室内网球场 | 新生成 |
 
 ## 提交时的检查与打包

@@ -104,13 +104,13 @@ const SHOTS = [
       PHOTO_STYLE,
   },
   {
-    name: 'mexico',
+    name: 'moto',
     ratio: '21:9',
     maxWidth: 720,
     prompt:
-      'Dusk in a small north-west Mexican desert town: low stucco houses along a dusty road, arid hills behind, one ' +
-      'sodium streetlight and distant out-of-focus blue and red flashing lights far down the street, dry scrub and ' +
-      'a power line, no people, no text, no logo, ' +
+      'An empty motorcycle road-racing circuit at dusk: red and white kerbs on a wide asphalt corner, a long ' +
+      'straight receding into the distance, empty grandstands and closed pit garages, floodlights just coming on, ' +
+      'low warm sun and long shadows, no motorcycle, no rider, no people, no sponsor boards, no text, no logo, ' +
       PHOTO_STYLE,
   },
   {
